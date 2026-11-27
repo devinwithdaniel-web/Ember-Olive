@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ember &amp; Olive | Fine Dining Restaurant in Lagos | Reserve a Table</title>
+    <meta name="description"
+        content="Ember & Olive is a fire-kitchen Mediterranean restaurant in Lagos. Explore the menu, see our chefs and reserve a table online or on WhatsApp.">
+    <meta property="og:title" content="Ember & Olive | Fine Dining in Lagos">
+    <meta property="og:description" content="Fire-kitchen Mediterranean dining. Reserve your table today.">
+    <meta property="og:type" content="restaurant">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Ember & Olive","servesCuisine":["Mediterranean","Seafood","Italian"],"priceRange":"$$$","telephone":"+234 916 423 0308","email":"devinwithdaniel@gmail.com","address":{"@type":"PostalAddress","streetAddress":"24 Admiralty Way, Lekki Phase 1","addressLocality":"Lagos","addressCountry":"NG"},"openingHours":["Tu-Th 12:00-22:00","Fr-Sa 12:00-23:00","Su 12:00-21:00"],"acceptsReservations":"True","hasMenu":"#menu"}</script>
+    <style>
+        :root {
+            --forest: #14241c;
+            --forest2: #1d3328;
+            --cream: #f6f0e4;
+            --sand: #efe6d3;
+            --paper: #fbf7ee;
+            --copper: #b4572c;
+            --accent: #a04a24;
+            --gold: #d9b26f;
+            --ink: #1c1a16;
+            --muted: #625b50;
+            --line: rgba(28, 26, 22, .15);
+            --fd: "Fraunces", Georgia, serif;
+            --fb: "Figtree", system-ui, sans-serif;
+            --hh: 74px;
+            --ease: cubic-bezier(.2, .7, .2, 1)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--hh)
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font: 400 1.0625rem/1.7 var(--fb)
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a {
+            color: inherit
+        }
+
+        p {
+            margin: 0 0 1em;
+            color: var(--muted)
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--fd);
+            font-weight: 500;
+            line-height: 1.08;
+            margin: 0 0 .45em;
+            letter-spacing: -.01em
+        }
+
+        h1 {
+            font-size: clamp(2.9rem, 8vw, 6rem)
+        }
+
+        h2 {
+            font-size: clamp(2.1rem, 5vw, 3.4rem)
+        }
+
+        h3 {
+            font-size: 1.45rem
+        }
+
+        em {
+            font-style: italic;
+            color: var(--accent)
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--copper);
+            outline-offset: 3px
+        }
+
+        body.lock {
+            overflow: hidden
+        }
+
+        .c {
+            width: min(1180px, 100% - 40px);
+            margin-inline: auto
+        }
+
+        .sec {
+            padding: clamp(64px, 9vw, 112px) 0
+        }
+
+        .alt {
+            background: var(--sand)
+        }
+
+        .dark {
+            background: var(--forest);
+            color: var(--cream)
+        }
+
+        .dark p {
+            color: #c9c3b3
+        }
+
+        .dark em {
+            color: var(--gold)
+        }
+
+        .dark h2,
+        .dark h3 {
+            color: var(--cream)
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font: 600 .78rem var(--fb);
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--accent)
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background: currentColor
+        }
+
+        .dark .eyebrow {
+            color: var(--gold)
+        }
+
+        .head {
+            max-width: 680px;
+            margin-bottom: clamp(32px, 5vw, 56px)
+        }
+
+        .center {
+            margin-inline: auto;
+            text-align: center
+        }
+
+        .center .eyebrow {
+            justify-content: center
+        }
+
+        .skip {
+            position: absolute;
+            left: -999px;
+            top: 8px;
+            background: var(--copper);
+            color: #fff;
+            padding: 10px 16px;
+            z-index: 200
+        }
+
+        .skip:focus {
+            left: 8px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 28px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            cursor: pointer;
+            background: transparent;
+            color: inherit;
+            font: 600 .9rem var(--fb);
+            letter-spacing: .04em;
+            text-decoration: none;
+            transition: transform .3s var(--ease), box-shadow .3s, background .25s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px)
+        }
+
+        .btn--p {
+            background: var(--copper);
+            color: #fff
+        }
+
+        .btn--p:hover {
+            box-shadow: 0 10px 26px rgba(180, 87, 44, .35)
+        }
+
+        .btn--o {
+            border-color: currentColor
+        }
+
+        .btn--l {
+            border-color: rgba(246, 240, 228, .7);
+            color: var(--cream)
+        }
+
+        .btn--l:hover {
+            background: rgba(246, 240, 228, .12)
+        }
+
+        .btn--wa {
+            background: #1f9d55;
+            color: #fff
+        }
+
+        .btn--s {
+            padding: 10px 18px;
+            font-size: .82rem
+        }
+
+        .ph {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 14px;
+            font: 500 1.15rem var(--fd);
+            color: var(--gold);
+            background: repeating-linear-gradient(135deg, #1d3328 0 18px, #183024 18px 36px)
+        }
+
+        img.is-broken {
+            display: none
+        }
+
+        /* header */
+        .hd {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 60;
+            height: var(--hh);
+            transition: background .3s, box-shadow .3s;
+            color: var(--cream)
+        }
+
+        .hd.solid {
+            background: rgba(20, 36, 28, .95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .08)
+        }
+
+        .hd .c {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            font: 700 1.45rem var(--fd)
+        }
+
+        .mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            display: grid;
+            place-items: center;
+            color: var(--gold)
+        }
+
+        .mark svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor
+        }
+
+        .nav {
+            display: none;
+            position: fixed;
+            inset: var(--hh) 0 0;
+            background: var(--forest);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px
+        }
+
+        .nav.open {
+            display: flex
+        }
+
+        .nav a:not(.btn) {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.15rem;
+            padding: 4px 0;
+            border-bottom: 1px solid transparent
+        }
+
+        .nav a[aria-current="true"]:not(.btn),
+        .nav a:not(.btn):hover {
+            color: var(--gold);
+            border-color: var(--gold)
+        }
+
+        .burger {
+            background: none;
+            border: 1px solid rgba(246, 240, 228, .3);
+            color: inherit;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            cursor: pointer
+        }
+
+        .burger span {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            background: currentColor;
+            margin: 5px auto
+        }
+
+        @media(min-width:1040px) {
+            .burger {
+                display: none
+            }
+
+            .nav {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                background: none;
+                gap: 26px
+            }
+
+            .nav a:not(.btn) {
+                font-size: .9rem
+            }
+        }
+
+        /* hero */
+        .hero {
+            position: relative;
+            isolation: isolate;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: calc(var(--hh) + 40px) 0 36px;
+            color: var(--cream);
+            background: radial-gradient(800px 480px at 80% 20%, rgba(217, 178, 111, .22), transparent 60%), var(--forest)
+        }
+
+        .hero__img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(14, 26, 20, .92), rgba(14, 26, 20, .55) 60%, rgba(14, 26, 20, .3)), linear-gradient(0deg, rgba(14, 26, 20, .9), transparent 40%)
+        }
+
+        .hero h1 {
+            color: var(--cream);
+            max-width: 12ch
+        }
+
+        .hero h1 em {
+            color: var(--gold)
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            max-width: 52ch;
+            color: #d8d1bf
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px
+        }
+
+        .stats {
+            margin-top: clamp(44px, 7vw, 80px);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            border-top: 1px solid rgba(246, 240, 228, .2);
+            padding-top: 26px
+        }
+
+        .stats strong {
+            display: block;
+            font: 500 clamp(1.9rem, 4vw, 2.7rem) var(--fd);
+            color: var(--gold);
+            line-height: 1
+        }
+
+        .stats span {
+            font-size: .78rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: #c9c3b3
+        }
+
+        @media(min-width:760px) {
+            .stats {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+
+        /* layout helpers */
+        .grid {
+            display: grid;
+            gap: 22px
+        }
+
+        .g3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+        }
+
+        .g4 {
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))
+        }
+
+        .split {
+            display: grid;
+            gap: clamp(28px, 6vw, 72px);
+            align-items: center
+        }
+
+        @media(min-width:860px) {
+            .split {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .media {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border-radius: 10px;
+            background: var(--forest2)
+        }
+
+        .media img,
+        .cardimg img,
+        .tile img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform .35s var(--ease), box-shadow .35s
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(20, 36, 28, .12)
+        }
+
+        .pad {
+            padding: 24px
+        }
+
+        .values {
+            display: grid;
+            gap: 18px;
+            margin-top: 26px
+        }
+
+        @media(min-width:600px) {
+            .values {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        .values div {
+            border-top: 2px solid var(--copper);
+            padding-top: 12px
+        }
+
+        .values h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px
+        }
+
+        .values p {
+            font-size: .95rem;
+            margin: 0
+        }
+
+        /* menu */
+        .bar {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        @media(min-width:760px) {
+            .bar {
+                grid-template-columns: 1fr 230px
+            }
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            background: #fff;
+            border: 1px solid #cfc6b4;
+            border-radius: 8px;
+            font: inherit;
+            color: var(--ink)
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--copper);
+            box-shadow: 0 0 0 3px rgba(180, 87, 44, .2)
+        }
+
+        [aria-invalid="true"] {
+            border-color: #b3261e
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 16px
+        }
+
+        .chip {
+            border: 1px solid #cfc6b4;
+            background: #fff;
+            color: var(--ink);
+            padding: 9px 17px;
+            border-radius: 999px;
+            cursor: pointer;
+            font: 500 .85rem var(--fb);
+            transition: background .2s
+        }
+
+        .chip:hover {
+            border-color: var(--copper)
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--forest);
+            color: var(--cream);
+            border-color: var(--forest)
+        }
+
+        .count {
+            font-size: .9rem;
+            color: var(--muted);
+            margin-bottom: 20px
+        }
+
+        .cardimg {
+            position: relative;
+            aspect-ratio: 4/3;
+            background: var(--forest2);
+            overflow: hidden
+        }
+
+        .cardimg img {
+            transition: transform .8s var(--ease)
+        }
+
+        .card:hover .cardimg img {
+            transform: scale(1.06)
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px
+        }
+
+        .price {
+            font: 700 1.15rem var(--fd);
+            color: var(--accent);
+            white-space: nowrap
+        }
+
+        .dish h3 {
+            margin: 0;
+            font-size: 1.3rem
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0
+        }
+
+        .tag {
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            background: #e7efe3;
+            color: #2a4a2e;
+            padding: 3px 10px;
+            border-radius: 99px
+        }
+
+        .tag.sp {
+            background: #f6dfd3;
+            color: #8a3a14
+        }
+
+        .acts {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 12px
+        }
+
+        .heart {
+            margin-left: auto;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid #cfc6b4;
+            background: #fff;
+            cursor: pointer;
+            font-size: 1.15rem;
+            color: var(--muted)
+        }
+
+        .heart[aria-pressed="true"] {
+            color: #c0392b;
+            border-color: #c0392b
+        }
+
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 50px 20px;
+            border: 1px dashed #cfc6b4;
+            border-radius: 12px
+        }
+
+        dialog {
+            border: 0;
+            padding: 0;
+            border-radius: 14px;
+            max-width: min(880px, 94vw);
+            width: 100%;
+            background: var(--paper);
+            color: var(--ink)
+        }
+
+        dialog::backdrop {
+            background: rgba(10, 18, 14, .7)
+        }
+
+        .dd {
+            display: grid
+        }
+
+        @media(min-width:760px) {
+            .dd {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .dd .cardimg {
+            aspect-ratio: auto;
+            min-height: 260px
+        }
+
+        .dd .pad {
+            padding: 30px
+        }
+
+        .xbtn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(255, 255, 255, .92);
+            font-size: 1.4rem;
+            cursor: pointer
+        }
+
+        .dd ul {
+            padding-left: 18px;
+            margin: 0 0 14px;
+            color: var(--muted)
+        }
+
+        /* offers, chefs */
+        .offer {
+            background: var(--forest2);
+            color: var(--cream);
+            border: 1px solid rgba(246, 240, 228, .12);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .offer h3 {
+            color: var(--cream)
+        }
+
+        .offer p {
+            color: #c9c3b3;
+            flex: 1
+        }
+
+        .offer .big {
+            font: 500 2.2rem var(--fd);
+            color: var(--gold)
+        }
+
+        .banner {
+            margin-top: 26px;
+            background: linear-gradient(110deg, var(--copper), #8f3d1b);
+            color: #fff;
+            border-radius: 12px;
+            padding: 24px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .banner p {
+            margin: 0;
+            color: #fff
+        }
+
+        .banner strong {
+            font: 500 1.5rem var(--fd)
+        }
+
+        .chef {
+            text-align: center
+        }
+
+        .chef .media {
+            aspect-ratio: 1;
+            border-radius: 0
+        }
+
+        .chef .pad {
+            padding: 22px
+        }
+
+        .chef .role {
+            color: var(--accent);
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase
+        }
+
+        .soc {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px
+        }
+
+        .soc a {
+            font-size: .8rem;
+            border: 1px solid var(--line);
+            padding: 5px 13px;
+            border-radius: 99px;
+            text-decoration: none
+        }
+
+        .soc a:hover {
+            border-color: var(--copper);
+            color: var(--accent)
+        }
+
+        /* gallery */
+        .gal {
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-auto-rows: 240px
+        }
+
+        .tile {
+            position: relative;
+            overflow: hidden;
+            border: 0;
+            padding: 0;
+            cursor: zoom-in;
+            border-radius: 8px;
+            background: var(--forest2);
+            display: block
+        }
+
+        .tile[hidden] {
+            display: none
+        }
+
+        .tile:nth-child(6n+1) {
+            grid-row: span 2
+        }
+
+        .tile img {
+            transition: transform .8s var(--ease)
+        }
+
+        .tile:hover img {
+            transform: scale(1.08)
+        }
+
+        .tile .cap {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 34px 14px 12px;
+            text-align: left;
+            font-size: .8rem;
+            color: #fff;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .8), transparent);
+            transform: translateY(8px);
+            opacity: 0;
+            transition: .3s
+        }
+
+        .tile:hover .cap,
+        .tile:focus-visible .cap {
+            opacity: 1;
+            transform: none
+        }
+
+        .lb {
+            background: rgba(8, 14, 11, .97);
+            color: var(--cream);
+            max-width: 100vw;
+            height: 100%;
+            max-height: 100vh;
+            border-radius: 0
+        }
+
+        .lb figure {
+            margin: 0;
+            height: 100%;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            gap: 12px;
+            padding: 64px 64px 22px
+        }
+
+        .lb img {
+            margin: auto;
+            max-height: 100%;
+            object-fit: contain;
+            min-height: 0
+        }
+
+        .lb figcaption {
+            text-align: center;
+            color: #c9c3b3
+        }
+
+        .lbb {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .3);
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer
+        }
+
+        .lbb:hover {
+            border-color: var(--gold);
+            color: var(--gold)
+        }
+
+        #lc {
+            top: 14px;
+            right: 14px
+        }
+
+        #lp {
+            left: 10px;
+            top: 50%
+        }
+
+        #ln {
+            right: 10px;
+            top: 50%
+        }
+
+        @media(max-width:600px) {
+            .lb figure {
+                padding: 70px 10px 74px
+            }
+
+            #lp,
+            #ln {
+                top: auto;
+                bottom: 14px
+            }
+        }
+
+        /* reviews */
+        .rate {
+            display: grid;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 44px
+        }
+
+        @media(min-width:800px) {
+            .rate {
+                grid-template-columns: 260px 1fr
+            }
+        }
+
+        .avg {
+            font: 500 4.4rem var(--fd);
+            color: var(--gold);
+            line-height: 1
+        }
+
+        .stars {
+            color: var(--gold);
+            letter-spacing: 5px
+        }
+
+        .bars div {
+            display: grid;
+            grid-template-columns: 30px 1fr 42px;
+            gap: 10px;
+            align-items: center;
+            font-size: .85rem;
+            color: #c9c3b3;
+            margin-bottom: 6px
+        }
+
+        .bars i {
+            display: block;
+            height: 7px;
+            border-radius: 9px;
+            background: rgba(246, 240, 228, .15);
+            overflow: hidden
+        }
+
+        .bars i b {
+            display: block;
+            height: 100%;
+            background: var(--gold)
+        }
+
+        .slider {
+            overflow: hidden;
+            max-width: 820px;
+            margin: 0 auto
+        }
+
+        .track {
+            display: flex;
+            transition: transform .6s var(--ease)
+        }
+
+        .slide {
+            min-width: 100%;
+            text-align: center;
+            padding: 0 8px;
+            margin: 0
+        }
+
+        .slide blockquote {
+            margin: 12px 0 18px;
+            font: italic 500 clamp(1.4rem, 3.2vw, 2rem)/1.35 var(--fd)
+        }
+
+        .slide cite {
+            font-style: normal;
+            color: var(--gold);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            font-size: .8rem
+        }
+
+        .ctl {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 30px
+        }
+
+        .arrow {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(246, 240, 228, .35);
+            background: none;
+            color: var(--cream);
+            cursor: pointer
+        }
+
+        .arrow:hover {
+            border-color: var(--gold);
+            color: var(--gold)
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px
+        }
+
+        .dots button {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: none;
+            padding: 0;
+            cursor: pointer
+        }
+
+        .dots button[aria-current="true"] {
+            background: var(--gold)
+        }
+
+        .small {
+            font-size: .82rem;
+            text-align: center;
+            margin-top: 16px
+        }
+
+        /* forms */
+        .panel {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: clamp(22px, 4vw, 40px)
+        }
+
+        .r2 {
+            display: grid;
+            gap: 0 16px
+        }
+
+        @media(min-width:620px) {
+            .r2 {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .f {
+            margin-bottom: 14px;
+            border: 0;
+            padding: 0;
+            min-width: 0
+        }
+
+        .f label,
+        .f legend {
+            display: block;
+            font-weight: 600;
+            font-size: .88rem;
+            margin-bottom: 6px;
+            padding: 0
+        }
+
+        .err {
+            color: #b3261e;
+            font-size: .85rem;
+            min-height: 1.2em;
+            margin: 4px 0 0
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: .85rem;
+            margin: 4px 0 0
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px
+        }
+
+        .seat {
+            position: relative
+        }
+
+        .seat input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px
+        }
+
+        .seat span {
+            display: block;
+            text-align: center;
+            padding: 12px 8px;
+            border: 1px solid #cfc6b4;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            font-size: .92rem
+        }
+
+        .seat input:checked+span {
+            background: var(--forest);
+            color: var(--cream);
+            border-color: var(--forest)
+        }
+
+        .seat input:focus-visible+span {
+            outline: 3px solid var(--copper);
+            outline-offset: 2px
+        }
+
+        .notice {
+            border-left: 4px solid var(--copper);
+            background: #f7e6da;
+            padding: 13px 16px;
+            font-size: .9rem;
+            border-radius: 0 8px 8px 0;
+            color: #5a2e17;
+            margin: 16px 0 0
+        }
+
+        .ok h3 {
+            color: var(--accent);
+            font-size: 2rem
+        }
+
+        .sum {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 8px 12px;
+            margin: 0 0 18px
+        }
+
+        .sum dt {
+            color: var(--muted)
+        }
+
+        .sum dd {
+            margin: 0;
+            font-weight: 600
+        }
+
+        .faq details {
+            border-bottom: 1px solid var(--line);
+            padding: 18px 0
+        }
+
+        .faq summary {
+            cursor: pointer;
+            font: 500 1.25rem var(--fd);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .faq summary::after {
+            content: "+";
+            color: var(--accent);
+            font-size: 1.5rem;
+            line-height: 1
+        }
+
+        .faq details[open] summary::after {
+            content: "\2212"
+        }
+
+        .faq p {
+            margin: 10px 0 0
+        }
+
+        .news {
+            background: linear-gradient(120deg, var(--forest), var(--forest2));
+            color: var(--cream);
+            text-align: center
+        }
+
+        .news h2 {
+            color: var(--cream)
+        }
+
+        .news form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 520px;
+            margin: 22px auto 0
+        }
+
+        .news input {
+            flex: 1;
+            min-width: 220px
+        }
+
+        .news .err {
+            color: #ffb4a8;
+            width: 100%;
+            text-align: left
+        }
+
+        .nm {
+            width: 100%;
+            color: var(--gold);
+            min-height: 1.3em;
+            margin: 6px 0 0
+        }
+
+        .info {
+            list-style: none;
+            margin: 0 0 24px;
+            padding: 0;
+            display: grid;
+            gap: 12px
+        }
+
+        .info li {
+            display: flex;
+            gap: 14px
+        }
+
+        .info b {
+            min-width: 76px;
+            color: var(--accent);
+            font-size: .78rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding-top: 4px
+        }
+
+        .info a {
+            text-decoration: none;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .split>* {
+            min-width: 0
+        }
+
+        .info a,
+        .info span {
+            overflow-wrap: anywhere
+        }
+
+        .hours {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        .hours td {
+            padding: 9px 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted)
+        }
+
+        .hours td:last-child {
+            text-align: right
+        }
+
+        .hours tr[aria-current="date"] td {
+            color: var(--accent);
+            font-weight: 700
+        }
+
+        .mapw {
+            margin-top: 34px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--forest2)
+        }
+
+        .map {
+            width: 100%;
+            height: clamp(280px, 42vw, 420px);
+            border: 0;
+            display: block
+        }
+
+        .mapb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--paper)
+        }
+
+        .mapb p {
+            margin: 0
+        }
+
+        footer {
+            background: #0e1a14;
+            color: #c9c3b3;
+            padding: 64px 0 26px;
+            font-size: .95rem
+        }
+
+        footer .fg {
+            display: grid;
+            gap: 34px
+        }
+
+        @media(min-width:760px) {
+            footer .fg {
+                grid-template-columns: 1.6fr 1fr 1fr 1.2fr
+            }
+        }
+
+        footer h3 {
+            color: var(--gold);
+            font-size: 1.2rem
+        }
+
+        footer ul {
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        footer li {
+            margin-bottom: 9px
+        }
+
+        footer a {
+            text-decoration: none
+        }
+
+        footer a:hover {
+            color: var(--gold)
+        }
+
+        footer p {
+            color: #9d9888
+        }
+
+        .social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 8px
+        }
+
+        .social a {
+            border: 1px solid rgba(255, 255, 255, .18);
+            padding: 7px 15px;
+            border-radius: 99px;
+            font-size: .82rem
+        }
+
+        .fb2 {
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            margin-top: 38px;
+            padding-top: 20px;
+            font-size: .82rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px
+        }
+
+        .wa {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 55;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: #1f9d55;
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .9rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .35)
+        }
+
+        .wa svg {
+            width: 21px;
+            height: 21px;
+            fill: currentColor
+        }
+
+        @media(max-width:560px) {
+            .wa span {
+                display: none
+            }
+
+            .wa {
+                padding: 15px
+            }
+        }
+
+        .top {
+            position: fixed;
+            right: 20px;
+            bottom: 86px;
+            z-index: 55;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(246, 240, 228, .4);
+            background: var(--forest);
+            color: var(--gold);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: .3s
+        }
+
+        .top.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: none
+        }
+
+        .js .rv {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease)
+        }
+
+        .js .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .js .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hd" id="hd">
+        <div class="c">
+            <a class="logo" href="#home" aria-label="Ember and Olive home"><span class="mark" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" />
+                    </svg></span>Ember &amp; Olive</a>
+            <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"
+                aria-controls="nav"><span></span><span></span><span></span></button>
+            <nav class="nav" id="nav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a
+                    href="#menu">Menu</a><a href="#chefs">Chefs</a><a href="#offers">Offers</a><a
+                    href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a
+                    class="btn btn--p btn--s" href="#reservation">Reserve a Table</a></nav>
+        </div>
+    </header>
+    <noscript>
+        <p style="padding:100px 20px;color:#fff;background:#14241c">Please enable JavaScript to see the menu, gallery
+            and reservation form.</p>
+    </noscript>
+    <main id="main">
+        <section class="hero" id="home" aria-labelledby="h1">
+            <img class="hero__img"
+                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80"
+                data-fallbacks="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80|https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80|images/hero.jpg"
+                alt="Elegant candle-lit dining table at Ember and Olive restaurant" fetchpriority="high" width="1920"
+                height="1280">
+            <div class="c"><span class="eyebrow" style="color:var(--gold)">Fire-kitchen Mediterranean &middot;
+                    Lagos</span>
+                <h1 id="h1">Where fire meets <em>flavour</em>.</h1>
+                <p class="lead">Seasonal ingredients, open-flame cooking and warm hospitality. An unhurried evening made
+                    for good company.</p>
+                <div class="cta"><a class="btn btn--p" href="#reservation">Reserve a Table</a><a class="btn btn--l"
+                        href="#menu">Explore Our Menu</a><a class="btn btn--wa"
+                        data-wa="Hello Ember & Olive, I would like to ask about a table.">WhatsApp Us</a></div>
+                <div class="stats">
+                    <div><strong>4.8&#9733;</strong><span>Guest rating (demo)</span></div>
+                    <div><strong>12</strong><span>Years of cooking</span></div>
+                    <div><strong>40+</strong><span>Dishes on the menu</span></div>
+                    <div><strong>3</strong><span>Award-winning chefs</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="about" aria-labelledby="ab">
+            <div class="c split">
+                <div class="media rv">
+                    <div class="ph">Ember &amp; Olive<br>Since 2014</div><img
+                        src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=75"
+                        data-fallbacks="" alt="The warm, candle-lit dining room" loading="lazy" width="900"
+                        height="1125">
+                </div>
+                <div class="rv"><span class="eyebrow">Our story</span>
+                    <h2 id="ab">Cooked slowly, served <em>generously</em></h2>
+                    <p>Ember &amp; Olive opened in 2014 with one idea: cook honestly over real fire and let beautiful
+                        ingredients speak. What began as a ten-table kitchen is now one of Lagos's favourite places to
+                        celebrate.</p>
+                    <p>Our mission is to make every guest feel looked after. Our vision is a dining room where food,
+                        people and place come together.</p>
+                    <div class="values">
+                        <div>
+                            <h3>Fresh daily</h3>
+                            <p>Fish, produce and herbs sourced from trusted local growers.</p>
+                        </div>
+                        <div>
+                            <h3>Fire first</h3>
+                            <p>Wood and charcoal grills give every dish its signature depth.</p>
+                        </div>
+                        <div>
+                            <h3>Warm welcome</h3>
+                            <p>Hospitality that remembers your name and your favourite table.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec alt" id="signature" aria-labelledby="sg">
+            <div class="c">
+                <div class="head rv"><span class="eyebrow">Chef&rsquo;s signatures</span>
+                    <h2 id="sg">Dishes our guests <em>return for</em></h2>
+                </div>
+                <div class="grid g4" id="sig"></div>
+            </div>
+        </section>
+
+        <section class="sec" id="menu" aria-labelledby="mn">
+            <div class="c">
+                <div class="head rv"><span class="eyebrow">Our menu</span>
+                    <h2 id="mn">Something for <em>every appetite</em></h2>
+                    <p>Illustrative dishes and prices that can be edited in the DISHES list in the script.</p>
+                </div>
+                <div class="bar">
+                    <div><label for="q" class="hint" style="margin:0 0 4px;display:block">Search the menu</label><input
+                            id="q" type="search" placeholder="Try prawns, truffle or vegan" autocomplete="off"></div>
+                    <div><label for="sort" class="hint" style="margin:0 0 4px;display:block">Sort by</label><select
+                            id="sort">
+                            <option value="featured">Featured</option>
+                            <option value="low">Price: low to high</option>
+                            <option value="high">Price: high to low</option>
+                            <option value="az">Name: A to Z</option>
+                        </select></div>
+                </div>
+                <div class="chips" id="cats" role="group" aria-label="Menu categories"></div>
+                <p class="count" id="count" role="status" aria-live="polite"></p>
+                <div class="grid g3" id="menu-grid"></div>
+            </div>
+        </section>
+
+        <section class="sec dark" id="offers" aria-labelledby="of">
+            <div class="c">
+                <div class="head rv"><span class="eyebrow">Special offers</span>
+                    <h2 id="of">Good reasons to <em>book tonight</em></h2>
+                </div>
+                <div class="grid g3" id="offer-grid"></div>
+                <div class="banner rv">
+                    <div><strong>Free dessert with every reservation this week</strong>
+                        <p>Demo promotion. Mention it in your reservation notes.</p>
+                    </div><button class="btn btn--l" type="button" data-offer="Free dessert promotion">Claim this
+                        offer</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="chefs" aria-labelledby="ch">
+            <div class="c">
+                <div class="head rv"><span class="eyebrow">Our chefs</span>
+                    <h2 id="ch">The hands behind <em>the fire</em></h2>
+                </div>
+                <div class="grid g3" id="chef-grid"></div>
+            </div>
+        </section>
+
+        <section class="sec alt" id="gallery" aria-labelledby="gl">
+            <div class="c">
+                <div class="head rv"><span class="eyebrow">Gallery</span>
+                    <h2 id="gl">A look <em>inside</em></h2>
+                    <p>Select any photo to view it full screen.</p>
+                </div>
+                <div class="chips" id="gfilters" role="group" aria-label="Filter gallery"></div>
+                <div class="grid gal" id="gal"></div>
+            </div>
+        </section>
+
+        <section class="sec dark" id="reviews" aria-labelledby="rv">
+            <div class="c">
+                <div class="head center rv"><span class="eyebrow">Guest reviews</span>
+                    <h2 id="rv">Words from <em>our tables</em></h2>
+                </div>
+                <div class="rate rv">
+                    <div>
+                        <div class="avg">4.8</div>
+                        <div class="stars" aria-label="4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p style="margin:6px 0 0">Based on 128 illustrative demo ratings</p>
+                    </div>
+                    <div class="bars" id="bars"></div>
+                </div>
+                <div class="slider" id="slider" role="region" aria-roledescription="carousel"
+                    aria-label="Guest testimonials">
+                    <div class="track" id="track"></div>
+                </div>
+                <div class="ctl"><button class="arrow" id="prev" aria-label="Previous review">&larr;</button>
+                    <div class="dots" id="dots"></div><button class="arrow" id="next"
+                        aria-label="Next review">&rarr;</button>
+                </div>
+                <p class="small">All reviews on this page are invented demo content, not real customer feedback.</p>
+            </div>
+        </section>
+
+        <section class="sec" id="reservation" aria-labelledby="rs">
+            <div class="c">
+                <div class="head rv"><span class="eyebrow">Reservations</span>
+                    <h2 id="rs">Reserve <em>your table</em></h2>
+                    <p>Send your request and continue on WhatsApp so the restaurant can confirm it.</p>
+                </div>
+                <div class="panel rv" style="max-width:860px">
+                    <div id="rform-wrap">
+                        <form id="rform" novalidate>
+                            <div class="r2">
+                                <div class="f"><label for="r-name">Full name</label><input id="r-name"
+                                        autocomplete="name" aria-describedby="e-name">
+                                    <p class="err" id="e-name"></p>
+                                </div>
+                                <div class="f"><label for="r-email">Email address</label><input id="r-email"
+                                        type="email" autocomplete="email" aria-describedby="e-email">
+                                    <p class="err" id="e-email"></p>
+                                </div>
+                            </div>
+                            <div class="r2">
+                                <div class="f"><label for="r-phone">Phone number</label><input id="r-phone" type="tel"
+                                        autocomplete="tel" placeholder="+234 916 423 0308" aria-describedby="e-phone">
+                                    <p class="err" id="e-phone"></p>
+                                </div>
+                                <div class="f"><label for="r-guests">Number of guests</label><select id="r-guests"
+                                        aria-describedby="e-guests"></select>
+                                    <p class="err" id="e-guests"></p>
+                                </div>
+                            </div>
+                            <div class="r2">
+                                <div class="f"><label for="r-date">Date</label><input id="r-date" type="date"
+                                        aria-describedby="e-date">
+                                    <p class="err" id="e-date"></p>
+                                </div>
+                                <div class="f"><label for="r-time">Preferred time</label><select id="r-time"
+                                        aria-describedby="e-time"></select>
+                                    <p class="err" id="e-time"></p>
+                                </div>
+                            </div>
+                            <fieldset class="f">
+                                <legend>Seating preference</legend>
+                                <div class="seats" id="seats"></div>
+                            </fieldset>
+                            <div class="f"><label for="r-notes">Special requests (optional)</label><textarea
+                                    id="r-notes" rows="3" maxlength="300" aria-describedby="n-count"></textarea>
+                                <p class="hint" id="n-count">0 / 300</p>
+                            </div>
+                            <label
+                                style="display:flex;gap:10px;align-items:center;font-weight:400;margin-bottom:14px"><input
+                                    id="r-remember" type="checkbox" style="width:auto;margin:0">Remember my contact
+                                details on this device</label>
+                            <button class="btn btn--p" type="submit">Submit reservation request</button>
+
+                        </form>
+                    </div>
+                    <div class="ok" id="rok" hidden tabindex="-1">
+                        <h3>Request prepared</h3>
+                        <p>Thank you, <strong id="o-who"></strong>. Your table is <strong>not confirmed yet</strong>.
+                            This demo does not store reservations. Send the details on WhatsApp and the restaurant will
+                            confirm.</p>
+                        <dl class="sum">
+                            <dt>Date</dt>
+                            <dd id="o-date"></dd>
+                            <dt>Time</dt>
+                            <dd id="o-time"></dd>
+                            <dt>Guests</dt>
+                            <dd id="o-guests"></dd>
+                            <dt>Seating</dt>
+                            <dd id="o-seat"></dd>
+                            <dt>Notes</dt>
+                            <dd id="o-notes"></dd>
+                        </dl>
+                        <div class="cta" style="margin-top:0"><a class="btn btn--wa" id="o-wa">Continue to
+                                WhatsApp</a><button class="btn btn--o" id="o-new" type="button">New request</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec alt" id="faq" aria-labelledby="fq">
+            <div class="c" style="max-width:820px">
+                <div class="head rv"><span class="eyebrow">FAQ</span>
+                    <h2 id="fq">Good to <em>know</em></h2>
+                </div>
+                <div class="faq" id="faqs"></div>
+            </div>
+        </section>
+
+        <section class="sec news" id="newsletter" aria-labelledby="nl">
+            <div class="c rv"><span class="eyebrow" style="color:var(--gold)">Newsletter</span>
+                <h2 id="nl">Seasonal menus and <em style="color:var(--gold)">private invitations</em></h2>
+                <p style="color:#c9c3b3;max-width:50ch;margin-inline:auto">Join our list. Demo form: no emails are
+                    collected or sent.</p>
+                <form id="nform" novalidate><label for="n-email" class="sr" style="position:absolute;left:-999px">Email
+                        address</label><input id="n-email" type="email" placeholder="Your email address"
+                        autocomplete="email" aria-describedby="n-err"><button class="btn btn--p"
+                        type="submit">Subscribe</button>
+                    <p class="err" id="n-err"></p>
+                    <p class="nm" id="n-msg" role="status"></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="sec" id="contact" aria-labelledby="ct">
+            <div class="c">
+                <div class="split" style="align-items:start">
+                    <div class="rv"><span class="eyebrow">Contact and location</span>
+                        <h2 id="ct">Come and <em>say hello</em></h2>
+                        <ul class="info">
+                            <li><b>Call</b><a data-tel href="#"></a></li>
+                            <li><b>Email</b><a data-mail href="#"></a></li>
+                            <li><b>Visit</b><span data-address></span></li>
+                            <li><b>Follow</b><span class="social" style="margin:0"><a data-social="instagram"
+                                        target="_blank" rel="noopener">Instagram</a> <a data-social="facebook"
+                                        target="_blank" rel="noopener">Facebook</a> <a data-social="tiktok"
+                                        target="_blank" rel="noopener">TikTok</a></span></li>
+                        </ul>
+                        <h3>Opening hours</h3>
+                        <table class="hours" id="hours"></table>
+                    </div>
+                    <form class="panel rv" id="cform" novalidate>
+                        <h3>Send a message</h3>
+                        <div class="f"><label for="c-name">Your name</label><input id="c-name" autocomplete="name"
+                                aria-describedby="e-cn">
+                            <p class="err" id="e-cn"></p>
+                        </div>
+                        <div class="f"><label for="c-email">Your email</label><input id="c-email" type="email"
+                                autocomplete="email" aria-describedby="e-ce">
+                            <p class="err" id="e-ce"></p>
+                        </div>
+                        <div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="4"
+                                aria-describedby="e-cm"></textarea>
+                            <p class="err" id="e-cm"></p>
+                        </div><button class="btn btn--p" type="submit">Open in my email app</button> <a
+                            class="btn btn--wa" data-wa="Hello Ember & Olive, I have a question.">Or WhatsApp us</a>
+                        <p class="hint" id="c-st" role="status"></p>
+                    </form>
+                </div>
+                <div class="mapw rv"><iframe class="map" id="map" title="Map showing the restaurant location (sample)"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="mapb">
+                        <p><strong data-address></strong><br><span class="hint">Sample location for demonstration</span>
+                        </p><a class="btn btn--p btn--s" id="map-link" target="_blank" rel="noopener">Open in Google
+                            Maps</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="c">
+            <div class="fg">
+                <div><a class="logo" href="#home" style="color:var(--cream)"><span class="mark" aria-hidden="true"><svg
+                                viewBox="0 0 24 24">
+                                <path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" />
+                            </svg></span>Ember &amp; Olive</a>
+                    <p style="margin-top:14px">Fire-kitchen Mediterranean dining. A sample restaurant created for a
+                        portfolio demonstration.</p>
+                    <div class="social"><a data-social="instagram" target="_blank" rel="noopener">Instagram</a><a
+                            data-social="facebook" target="_blank" rel="noopener">Facebook</a><a data-social="tiktok"
+                            target="_blank" rel="noopener">TikTok</a></div>
+                </div>
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#chefs">Chefs</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Visit</h3>
+                    <ul>
+                        <li>Tue&ndash;Thu: 12pm&ndash;10pm</li>
+                        <li>Fri&ndash;Sat: 12pm&ndash;11pm</li>
+                        <li>Sunday: 12pm&ndash;9pm</li>
+                        <li>Monday: Closed</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a data-tel href="#"></a></li>
+                        <li><a data-mail href="#"></a></li>
+                        <li><a href="#reservation">Reserve a table</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="fb2"><span>&copy; <span id="yr">2026</span> Ember &amp; Olive. Demo
+                    website.</span><span>Reservations are requests only.</span></div>
+        </div>
+    </footer>
+
+    <a class="wa" data-wa="Hello Ember & Olive, I would like to make a reservation." aria-label="Chat on WhatsApp"><svg
+            viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h18v14H8l-5 4z" />
+        </svg><span>WhatsApp</span></a>
+    <button class="top" id="top" type="button" aria-label="Back to top">&uarr;</button>
+    <dialog id="dish" aria-label="Dish details"><button class="xbtn" id="dx" aria-label="Close">&times;</button>
+        <div class="dd">
+            <div class="cardimg">
+                <div class="ph" id="d-ph"></div><img id="d-img" alt="">
+            </div>
+            <div class="pad">
+                <div class="row">
+                    <h3 id="d-name" style="margin:0"></h3><span class="price" id="d-price"></span>
+                </div>
+                <div class="tags" id="d-tags"></div>
+                <p id="d-desc"></p><strong>Ingredients</strong>
+                <ul id="d-ing"></ul>
+                <p class="hint" id="d-meta"></p>
+                <div class="cta" style="margin-top:12px"><button class="btn btn--p btn--s" id="d-res"
+                        type="button">Reserve a table</button><a class="btn btn--wa btn--s" id="d-wa">Ask on
+                        WhatsApp</a></div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="lb" id="lb" aria-label="Gallery viewer"><button class="lbb" id="lc"
+            aria-label="Close">&times;</button><button class="lbb" id="lp"
+            aria-label="Previous photo">&larr;</button><button class="lbb" id="ln"
+            aria-label="Next photo">&rarr;</button>
+        <figure><img id="l-img" alt="">
+            <figcaption id="l-cap"></figcaption>
+        </figure>
+    </dialog>
+
+    <script>
+        "use strict";
+        /* ===== CONFIG: edit your business details here ===== */
+        const CONFIG = {
+            name: "Ember & Olive", phone: "2349164230308", phoneLabel: "+234 916 423 0308", email: "devinwithdaniel@gmail.com", address: "24 Admiralty Way, Lekki Phase 1, Lagos (sample address)", mapQuery: "Admiralty Way, Lekki Phase 1, Lagos",
+            social: { instagram: "https://instagram.com/yourrestaurant", facebook: "https://facebook.com/yourrestaurant", tiktok: "https://tiktok.com/@yourrestaurant" }, currency: "\u20A6", maxDays: 90
+        };
+        const U = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+        /* ===== DATA: edit dishes, chefs, offers, gallery, reviews ===== */
+        const CATS = ["Starters", "Main Courses", "Seafood", "Pasta", "Desserts", "Drinks"];
+        const D = (id, cat, name, price, desc, diet, img, ing, mins, featured) => ({ id, cat, name, price, desc, diet, img, ing, mins, featured });
+        const DISHES = [
+            D("st1", "Starters", "Burrata with Charred Peach", 8500, "Creamy burrata, grilled peach, basil oil and toasted pistachios.", ["Vegetarian", "Gluten-free"], "1546069901-ba9599a7e63c", ["Burrata", "Peach", "Basil oil", "Pistachio"], 12, true),
+            D("st2", "Starters", "Smoked Beef Carpaccio", 9500, "Thin-sliced smoked beef, capers, parmesan shavings and lemon.", ["Gluten-free"], "1544025162-d76694265947", ["Beef", "Capers", "Parmesan", "Lemon"], 10),
+            D("st3", "Starters", "Wild Mushroom Arancini", 7000, "Crisp saffron risotto balls with truffle aioli.", ["Vegetarian"], "1476224203421-9ac39bcb3327", ["Arborio rice", "Mushroom", "Saffron", "Truffle"], 15),
+            D("mn1", "Main Courses", "Fire-Grilled Ribeye", 28000, "300g ribeye over charcoal, bone-marrow butter and roasted garlic.", ["Gluten-free"], "1600891964092-4316c288032e", ["Ribeye", "Bone-marrow butter", "Garlic", "Thyme"], 25, true),
+            D("mn2", "Main Courses", "Herb-Roasted Chicken Supreme", 17500, "Free-range chicken, lemon-thyme jus and seasonal greens.", ["Gluten-free"], "1504674900247-0877df9cc836", ["Chicken", "Lemon", "Thyme", "Greens"], 22),
+            D("mn3", "Main Courses", "Roasted Cauliflower Steak", 14500, "Spiced cauliflower, tahini, pomegranate and herb salad.", ["Vegan", "Gluten-free"], "1512621776951-a57141f2eefd", ["Cauliflower", "Tahini", "Pomegranate", "Parsley"], 20),
+            D("sf1", "Seafood", "Pan-Seared Salmon", 22000, "Crisp-skin salmon, dill beurre blanc and charred asparagus.", ["Gluten-free"], "1467003909585-2f8a72700288", ["Salmon", "Dill", "Butter", "Asparagus"], 18),
+            D("sf2", "Seafood", "Garlic Butter Prawns", 24500, "Jumbo prawns flamed with garlic, chilli butter and lemon.", ["Spicy", "Gluten-free"], "1519708227418-c8fd9a32b7a2", ["Prawns", "Garlic", "Chilli", "Butter"], 15, true),
+            D("sf3", "Seafood", "Lobster Thermidor", 32000, "Half lobster baked in a cognac cream sauce with gruyere.", [], "1534080564583-6be75777b70a", ["Lobster", "Cognac", "Cream", "Gruyere"], 28),
+            D("pa1", "Pasta", "Tagliatelle al Ragu", 15500, "Hand-cut ribbons with slow-braised beef and pork ragu.", [], "1473093295043-cdd812d0e601", ["Egg pasta", "Beef", "Pork", "Tomato"], 18),
+            D("pa2", "Pasta", "Truffle Cream Gnocchi", 16500, "Potato gnocchi, black truffle cream and aged parmesan.", ["Vegetarian"], "1551183053-bf91a1d81141", ["Potato", "Truffle", "Cream", "Parmesan"], 16, true),
+            D("pa3", "Pasta", "Spicy Prawn Linguine", 17500, "Linguine, prawns, chilli, cherry tomatoes and garlic.", ["Spicy"], "1563379926898-05f4575a45d8", ["Linguine", "Prawns", "Chilli", "Tomato"], 16),
+            D("ds1", "Desserts", "Dark Chocolate Fondant", 7500, "Warm molten centre with vanilla bean ice cream.", ["Vegetarian"], "1606313564200-e75d5e30476c", ["Dark chocolate", "Butter", "Vanilla"], 14),
+            D("ds2", "Desserts", "Vanilla Bean Panna Cotta", 6500, "Silky panna cotta with roasted berry compote.", ["Vegetarian", "Gluten-free"], "1488477181946-6428a0291777", ["Cream", "Vanilla", "Berries"], 5),
+            D("ds3", "Desserts", "Lemon and Olive Oil Cake", 6000, "Moist citrus cake with whipped mascarpone.", ["Vegetarian"], "1565958011703-44f9829ba187", ["Lemon", "Olive oil", "Mascarpone"], 5),
+            D("dr1", "Drinks", "Smoked Old Fashioned", 9000, "Bourbon, demerara and bitters finished with cherry-wood smoke.", [], "1470337458703-46ad1756a187", ["Bourbon", "Demerara", "Bitters"], 6),
+            D("dr2", "Drinks", "Hibiscus Zobo Spritz", 4500, "Zobo, ginger and sparkling water. Non-alcoholic.", ["Vegan", "Gluten-free"], "1514362545857-3bc16c4c7d1b", ["Hibiscus", "Ginger", "Sparkling water"], 4),
+            D("dr3", "Drinks", "Fresh Pressed Citrus Juice", 3500, "Orange, grapefruit and lime pressed to order.", ["Vegan", "Gluten-free"], "1600271886742-f049cd451bba", ["Orange", "Grapefruit", "Lime"], 4)
+        ];
+        const CHEFS = [
+            { n: "Adaeze Okonkwo", r: "Executive Chef", s: "Open-flame cooking and seafood", b: "Trained in Lisbon and Lagos, Adaeze leads the kitchen with a love of fire and seasonal produce.", img: "1577219491135-ce391730fb2c" },
+            { n: "Marco Bellini", r: "Head of Pasta", s: "Fresh pasta and Italian classics", b: "Marco brings 15 years of Roman pasta craft to every hand-cut ribbon we serve.", img: "1583394293214-28ded15ee548" },
+            { n: "Zainab Yusuf", r: "Pastry Chef", s: "Plated desserts and baking", b: "Zainab designs desserts that balance West African flavours with French technique.", img: "1581299894007-aaa50297cf16" }];
+        const OFFERS = [{ t: "Weekday Lunch Set", big: "\u20A611,500", d: "Starter, main course and a soft drink. Tuesday to Friday, 12pm to 4pm." }, { t: "Date Night for Two", big: "\u20A675,000", d: "Three courses each, a shared dessert and a bottle of house wine." }, { t: "Sunday Family Table", big: "Kids eat free", d: "One free kids' main with every two adult mains, all day Sunday." }];
+        const GALLERY = [["Interior", "1552566626-52f8b828add9", "Warm dining room with leather booths"], ["Interior", "1517248135467-4c7edcad34c4", "Bar and dining area at dusk"], ["Exterior", "1559329007-40df8a9345d8", "Restaurant entrance at golden hour"], ["Signature dishes", "1546069901-ba9599a7e63c", "Burrata with charred peach"], ["Signature dishes", "1504674900247-0877df9cc836", "Herb-roasted chicken supreme"], ["Food preparation", "1556909114-f6e7ad7d3136", "Chef preparing food in the kitchen"], ["Food preparation", "1577219491135-ce391730fb2c", "Chef plating a dish"], ["Chefs", "1581299894007-aaa50297cf16", "Chef at the pass"], ["Dining experiences", "1528605248644-14dd04022da1", "Friends toasting at the table"], ["Dining experiences", "1559339352-11d035aa65de", "Guests enjoying dinner"], ["Special events", "1519671482749-fd09be7ccebf", "Private dining celebration"], ["Special events", "1511795409834-ef04bbd61622", "Evening event setup"]].map(([cat, id, alt]) => ({ cat, id, alt }));
+        const REVIEWS = [{ n: "Demo guest A.", t: "The ribeye was perfectly charred and the service felt personal from the first minute." }, { n: "Demo guest B.", t: "A beautiful room, a thoughtful wine list and the best panna cotta I have had." }, { n: "Demo guest C.", t: "We celebrated our anniversary here. Warm, unhurried and delicious from start to finish." }, { n: "Demo guest D.", t: "Great vegan options, which is rare. The cauliflower steak is a showstopper." }];
+        const FAQS = [["Do I need to reserve?", "Walk-ins are welcome, but we recommend reserving for Friday, Saturday and Sunday evenings."], ["Do you cater for dietary needs?", "Yes. Many dishes are vegetarian, vegan or gluten-free. Tell us about allergies when you book."], ["Is there parking?", "Yes, secure valet parking is available for guests (sample answer)."], ["Can I host a private event?", "We host birthdays and corporate dinners for up to 40 guests. Message us on WhatsApp for options."], ["What is your cancellation policy?", "Please let us know at least 6 hours before your booking if plans change (sample policy)."]];
+        const HOURS = [["Sunday", "12:00 - 21:00", 21], ["Monday", "Closed", 0], ["Tuesday", "12:00 - 22:00", 22], ["Wednesday", "12:00 - 22:00", 22], ["Thursday", "12:00 - 22:00", 22], ["Friday", "12:00 - 23:00", 23], ["Saturday", "12:00 - 23:00", 23]];
+        const SEATS = ["Indoor dining", "Terrace", "Bar seating", "Private room"];
+
+        (() => {
+            const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+            const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            const wa = t => `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(t)}`, fmt = n => CONFIG.currency + n.toLocaleString("en-NG");
+            const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; document.documentElement.classList.add("js");
+            const store = { get(k, d) { try { const v = localStorage.getItem("eo_" + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } }, set(k, v) { try { localStorage.setItem("eo_" + k, JSON.stringify(v)) } catch (e) { } } };
+            const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+            const tm = m => { const h = Math.floor(m / 60); return ((h + 11) % 12 + 1) + ":" + String(m % 60).padStart(2, "0") + (h < 12 ? " AM" : " PM") };
+
+            /* links from CONFIG */
+            $$("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener" });
+            $$("[data-tel]").forEach(a => { a.href = "tel:+" + CONFIG.phone; a.textContent = CONFIG.phoneLabel }); $$("[data-mail]").forEach(a => { a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email });
+            $$("[data-social]").forEach(a => a.href = CONFIG.social[a.dataset.social]); $$("[data-address]").forEach(e => e.textContent = CONFIG.address);
+            $("#map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery) + "&z=15&output=embed"; $("#map-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapQuery); $("#yr").textContent = new Date().getFullYear();
+
+            /* header, mobile menu, back to top */
+            const hd = $("#hd"), nav = $("#nav"), burger = $("#burger"), topb = $("#top");
+            const menu = o => { nav.classList.toggle("open", o); burger.setAttribute("aria-expanded", String(o)); document.body.classList.toggle("lock", o) };
+            burger.onclick = () => menu(!nav.classList.contains("open")); nav.addEventListener("click", e => { if (e.target.closest("a")) menu(false) });
+            document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { menu(false); burger.focus() } });
+            const onScroll = () => { hd.classList.toggle("solid", scrollY > 40); topb.classList.toggle("show", scrollY > 700) }; onScroll(); addEventListener("scroll", onScroll, { passive: true });
+            topb.onclick = () => scrollTo({ top: 0 });
+
+            /* menu system */
+            const favs = new Set(store.get("favs", [])), S = { q: "", cat: "All", sort: "featured" };
+            const dishCard = (d, big) => `<article class="card dish rv"><div class="cardimg"><div class="ph">${esc(d.name)}</div><img src="${U(d.img)}" data-fallbacks="" alt="${esc(d.name)}" loading="lazy" width="800" height="600"></div><div class="pad"><div class="row"><h3>${esc(d.name)}</h3><span class="price">${fmt(d.price)}</span></div><div class="tags"><span class="tag" style="background:#efe6d3;color:#5a4a2a">${esc(d.cat)}</span>${d.diet.map(t => `<span class="tag ${t === "Spicy" ? "sp" : ""}">${esc(t)}</span>`).join("")}</div><p>${esc(d.desc)}</p><div class="acts"><button class="btn btn--o btn--s" type="button" data-open="${d.id}">View details</button>${big ? "" : `<button class="heart" type="button" data-fav="${d.id}" aria-pressed="${favs.has(d.id)}" aria-label="Save ${esc(d.name)} to favourites">&#9829;</button>`}</div></div></article>`;
+            $("#sig").innerHTML = DISHES.filter(d => d.featured).map(d => dishCard(d, true)).join("");
+            function chips() { $("#cats").innerHTML = ["All", ...CATS, "Favourites (" + favs.size + ")"].map(c => { const k = c.startsWith("Favourites") ? "Favourites" : c; return `<button class="chip" type="button" data-cat="${k}" aria-pressed="${S.cat === k}">${c}</button>` }).join("") }
+            function renderMenu() {
+                const q = S.q.trim().toLowerCase();
+                let l = DISHES.filter(d => (S.cat === "All" || (S.cat === "Favourites" ? favs.has(d.id) : d.cat === S.cat)) && (!q || [d.name, d.desc, d.cat, ...d.ing, ...d.diet].join(" ").toLowerCase().includes(q)));
+                if (S.sort === "low") l.sort((a, b) => a.price - b.price); else if (S.sort === "high") l.sort((a, b) => b.price - a.price); else if (S.sort === "az") l.sort((a, b) => a.name.localeCompare(b.name));
+                $("#count").textContent = `${l.length} ${l.length === 1 ? "dish" : "dishes"} found`;
+                $("#menu-grid").innerHTML = l.length ? l.map(d => dishCard(d)).join("") : `<div class="empty"><h3>No dishes match your search</h3><p>Try a different word or category.</p><button class="btn btn--p btn--s" type="button" id="clear">Clear filters</button></div>`;
+                $$("#menu-grid .rv").forEach(e => e.classList.add("in")); chips()
+            }
+            let t; $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value; renderMenu() }, 150) }); $("#sort").onchange = e => { S.sort = e.target.value; renderMenu() };
+            $("#cats").addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) { S.cat = c.dataset.cat; renderMenu() } });
+            document.addEventListener("click", e => {
+                if (e.target.id === "clear") { S.q = ""; S.cat = "All"; S.sort = "featured"; $("#q").value = ""; $("#sort").value = "featured"; renderMenu() }
+                const f = e.target.closest("[data-fav]"); if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store.set("favs", [...favs]); chips(); f.setAttribute("aria-pressed", String(favs.has(id))); if (S.cat === "Favourites") renderMenu() }
+                const o = e.target.closest("[data-open]"); if (o) openDish(o.dataset.open);
+                const of = e.target.closest("[data-offer]"); if (of) toReserve("Offer: " + of.dataset.offer)
+            });
+            /* dish details dialog */
+            const dlg = $("#dish"); let cur = null;
+            function openDish(id) {
+                const d = DISHES.find(x => x.id === id); if (!d) return; cur = d; $("#d-name").textContent = d.name; $("#d-price").textContent = fmt(d.price); $("#d-desc").textContent = d.desc; $("#d-ph").textContent = d.name;
+                const im = $("#d-img"); im.classList.remove("is-broken"); im.alt = d.name; im.src = U(d.img, 1000);
+                $("#d-tags").innerHTML = [d.cat, ...d.diet].map(t => `<span class="tag">${esc(t)}</span>`).join(""); $("#d-ing").innerHTML = d.ing.map(i => `<li>${esc(i)}</li>`).join("");
+                $("#d-meta").textContent = `Preparation about ${d.mins} minutes. Please tell us about allergies when you book.`; $("#d-wa").href = wa(`Hello ${CONFIG.name}, I have a question about the ${d.name}.`); $("#d-wa").target = "_blank"; $("#d-wa").rel = "noopener"; dlg.showModal()
+            }
+            $("#dx").onclick = () => dlg.close(); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close() }); $("#d-res").onclick = () => { dlg.close(); toReserve("I would like to try: " + cur.name) };
+            /* offers and chefs */
+            $("#offer-grid").innerHTML = OFFERS.map(o => `<article class="offer rv"><h3>${esc(o.t)}</h3><div class="big">${esc(o.big)}</div><p>${esc(o.d)}</p><button class="btn btn--l btn--s" type="button" data-offer="${esc(o.t)}">Claim this offer</button></article>`).join("");
+            $("#chef-grid").innerHTML = CHEFS.map(c => `<article class="card chef rv"><div class="media"><div class="ph">${esc(c.n.split(" ").map(w => w[0]).join(""))}</div><img src="${U(c.img, 700)}" data-fallbacks="" alt="Portrait of ${esc(c.n)}" loading="lazy" width="700" height="700"></div><div class="pad"><h3>${esc(c.n)}</h3><span class="role">${esc(c.r)}</span><p style="margin-top:10px">${esc(c.b)}</p><p style="font-size:.9rem"><strong>Specialty:</strong> ${esc(c.s)}</p><div class="soc"><a href="${CONFIG.social.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${CONFIG.social.facebook}" target="_blank" rel="noopener">Facebook</a></div></div></article>`).join("");
+            /* gallery + lightbox */
+            $("#gal").innerHTML = GALLERY.map((g, i) => `<button class="tile rv" type="button" data-i="${i}" data-cat="${esc(g.cat)}"><div class="ph">${esc(g.cat)}</div><img src="${U(g.id)}" data-fallbacks="" alt="${esc(g.alt)}" loading="lazy" width="800" height="800"><span class="cap">${esc(g.cat)}</span></button>`).join("");
+            $("#gfilters").innerHTML = ["All", ...new Set(GALLERY.map(g => g.cat))].map((c, i) => `<button class="chip" type="button" data-g="${c}" aria-pressed="${i === 0}">${c}</button>`).join("");
+            $("#gfilters").addEventListener("click", e => { const c = e.target.closest("[data-g]"); if (!c) return; $$("[data-g]").forEach(x => x.setAttribute("aria-pressed", String(x === c))); $$(".tile").forEach(t => t.hidden = c.dataset.g !== "All" && t.dataset.cat !== c.dataset.g) });
+            const lb = $("#lb"), li = $("#l-img"), lc = $("#l-cap"); let vis = [], ci = 0;
+            const show = i => { ci = (i + vis.length) % vis.length; const g = GALLERY[vis[ci]]; li.hidden = false; li.alt = g.alt; li.src = U(g.id, 1400); lc.textContent = g.cat + ": " + g.alt };
+            li.addEventListener("error", () => { li.hidden = true; lc.textContent += " (photo unavailable)" });
+            $("#gal").addEventListener("click", e => { const t = e.target.closest(".tile"); if (!t) return; vis = $$(".tile:not([hidden])").map(x => +x.dataset.i); show(vis.indexOf(+t.dataset.i)); lb.showModal() });
+            $("#lp").onclick = () => show(ci - 1); $("#ln").onclick = () => show(ci + 1); $("#lc").onclick = () => lb.close(); lb.addEventListener("click", e => { if (e.target === lb) lb.close() }); lb.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(ci + 1); if (e.key === "ArrowLeft") show(ci - 1) });
+            /* reviews slider */
+            $("#bars").innerHTML = [[5, 82], [4, 14], [3, 3], [2, 1], [1, 0]].map(([s, p]) => `<div><span>${s}&#9733;</span><i><b style="width:${p}%"></b></i><span>${p}%</span></div>`).join("");
+            $("#track").innerHTML = REVIEWS.map(r => `<figure class="slide"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;${esc(r.t)}&rdquo;</blockquote><cite>${esc(r.n)}</cite></figure>`).join("");
+            $("#dots").innerHTML = REVIEWS.map((_, i) => `<button type="button" data-d="${i}" aria-label="Show review ${i + 1}"></button>`).join("");
+            let si = 0, timer = null; const go = n => { si = (n + REVIEWS.length) % REVIEWS.length; $("#track").style.transform = `translateX(-${si * 100}%)`; $$(".slide").forEach((s, i) => s.setAttribute("aria-hidden", String(i !== si))); $$("#dots button").forEach((d, i) => d.setAttribute("aria-current", String(i === si))) };
+            const stop = () => { clearInterval(timer); timer = null }; $("#prev").onclick = () => { stop(); go(si - 1) }; $("#next").onclick = () => { stop(); go(si + 1) }; $("#dots").addEventListener("click", e => { const d = e.target.closest("[data-d]"); if (d) { stop(); go(+d.dataset.d) } }); $("#slider").addEventListener("pointerenter", stop); go(0); if (!reduce) timer = setInterval(() => go(si + 1), 7000);
+            /* FAQ + hours */
+            $("#faqs").innerHTML = FAQS.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+            const today = new Date().getDay(); $("#hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr ${d === today ? 'aria-current="date"' : ""}><td>${HOURS[d][0]}</td><td>${HOURS[d][1]}</td></tr>`).join("");
+            /* reservation */
+            const rf = $("#rform"), rd = $("#r-date"), rt = $("#r-time");
+            $("#r-guests").innerHTML = `<option value="">Select guests</option>` + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<option value="${n}">${n} ${n === 1 ? "guest" : "guests"}</option>`).join("") + `<option value="11">11 or more</option>`;
+            $("#seats").innerHTML = SEATS.map((s, i) => `<label class="seat"><input type="radio" name="seat" value="${s}" ${i === 0 ? "checked" : ""}><span>${s}</span></label>`).join("");
+            const now0 = new Date(); rd.min = iso(now0); rd.max = iso(new Date(now0.getTime() + CONFIG.maxDays * 864e5));
+            const applySaved = () => { const sv = store.get("contact", null); if (sv) { $("#r-name").value = sv.name || ""; $("#r-email").value = sv.email || ""; $("#r-phone").value = sv.phone || ""; $("#r-remember").checked = true } }; applySaved();
+            function times() {
+                const v = rd.value; if (!v) { rt.innerHTML = `<option value="">Choose a date first</option>`; return }
+                const day = new Date(v + "T00:00:00").getDay(), h = HOURS[day]; if (day === 1) { rt.innerHTML = `<option value="">Closed on Mondays</option>`; return }
+                const n = new Date(), nm = n.getHours() * 60 + n.getMinutes(), isT = v === iso(n), o = []; for (let m = 720; m <= (h[2] - 1) * 60; m += 30)if (!isT || m > nm + 60) o.push(`<option value="${m}">${tm(m)}</option>`);
+                rt.innerHTML = o.length ? `<option value="">Select a time</option>` + o.join("") : `<option value="">No more times today</option>`
+            }
+            times(); rd.addEventListener("change", times); $("#r-notes").addEventListener("input", e => $("#n-count").textContent = e.target.value.length + " / 300");
+            const err = (id, m, f) => { $("#e-" + id).textContent = m; if (f) f.setAttribute("aria-invalid", m ? "true" : "false"); return !m };
+            const dLabel = v => new Date(v + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+            rf.addEventListener("submit", e => {
+                e.preventDefault();
+                const nm = $("#r-name"), em = $("#r-email"), ph = $("#r-phone"), gs = $("#r-guests"), dig = ph.value.replace(/\D/g, ""), dv = rd.value, dayN = dv ? new Date(dv + "T00:00:00").getDay() : -1;
+                const dMsg = !dv ? "Please choose a date." : dv < rd.min ? "Please choose today or a future date." : dv > rd.max ? `We take bookings up to ${CONFIG.maxDays} days ahead.` : dayN === 1 ? "We are closed on Mondays. Please choose another day." : "";
+                const gMsg = !gs.value ? "Please select the number of guests." : +gs.value > 10 ? "For parties of 11 or more, please call or WhatsApp us." : "";
+                const checks = [[nm, err("name", nm.value.trim().length < 2 ? "Please enter your full name." : "", nm)], [em, err("email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()) ? "Please enter a valid email address." : "", em)], [ph, err("phone", dig.length < 7 || dig.length > 15 || !/^[+\d\s()-]+$/.test(ph.value) ? "Enter a valid phone number, for example +234 916 423 0308." : "", ph)], [gs, err("guests", gMsg, gs)], [rd, err("date", dMsg, rd)], [rt, err("time", rt.value ? "" : "Please select a time.", rt)]];
+                const bad = checks.find(c => !c[1]); if (bad) { bad[0].focus(); return }
+                const seat = $("input[name=seat]:checked").value, notes = $("#r-notes").value.trim(), when = dLabel(dv), time = tm(+rt.value), guests = gs.value + (gs.value === "1" ? " guest" : " guests");
+                if ($("#r-remember").checked) store.set("contact", { name: nm.value.trim(), email: em.value.trim(), phone: ph.value.trim() }); else store.set("contact", null);
+                $("#o-who").textContent = nm.value.trim(); $("#o-date").textContent = when; $("#o-time").textContent = time; $("#o-guests").textContent = guests; $("#o-seat").textContent = seat; $("#o-notes").textContent = notes || "None";
+                $("#o-wa").href = wa(`Hello ${CONFIG.name}, I would like to reserve a table:\nName: ${nm.value.trim()}\nDate: ${when}\nTime: ${time}\nGuests: ${gs.value}\nSeating: ${seat}\nPhone: ${ph.value.trim()}\nEmail: ${em.value.trim()}\nNotes: ${notes || "None"}`); $("#o-wa").target = "_blank"; $("#o-wa").rel = "noopener";
+                $("#rform-wrap").hidden = true; $("#rok").hidden = false; $("#rok").focus(); $("#reservation").scrollIntoView()
+            });
+            $("#o-new").onclick = () => { rf.reset(); $$("#rform .err").forEach(x => x.textContent = ""); $$("#rform [aria-invalid]").forEach(x => x.removeAttribute("aria-invalid")); $("#rok").hidden = true; $("#rform-wrap").hidden = false; times(); applySaved(); $("#r-name").focus() };
+            function toReserve(note) { const n = $("#r-notes"); n.value = note; $("#n-count").textContent = note.length + " / 300"; $("#reservation").scrollIntoView(); setTimeout(() => $("#rok").hidden ? $("#r-name").focus({ preventScroll: true }) : 0, reduce ? 0 : 700) }
+            /* newsletter + contact */
+            $("#nform").addEventListener("submit", e => { e.preventDefault(); const i = $("#n-email"), ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim()); $("#n-err").textContent = ok ? "" : "Please enter a valid email address."; i.setAttribute("aria-invalid", String(!ok)); if (!ok) { i.focus(); return } $("#n-msg").textContent = "Thank you for subscribing (demo: your email was not stored or sent)."; i.value = "" });
+            $("#cform").addEventListener("submit", e => {
+                e.preventDefault(); const n = $("#c-name"), em = $("#c-email"), m = $("#c-msg");
+                const a = err("cn", n.value.trim().length < 2 ? "Please enter your name." : "", n), b = err("ce", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()) ? "Please enter a valid email." : "", em), c = err("cm", m.value.trim().length < 5 ? "Please write a short message." : "", m);
+                if (!a) return n.focus(); if (!b) return em.focus(); if (!c) return m.focus();
+                location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Message from " + n.value.trim())}&body=${encodeURIComponent(m.value.trim() + "\n\nReply to: " + em.value.trim())}`; $("#c-st").textContent = "Opening your email app with your message..."
+            });
+            /* image fallbacks, scroll spy, reveal */
+            document.addEventListener("error", e => { const im = e.target; if (im.tagName !== "IMG") return; const l = (im.dataset.fallbacks || "").split("|").filter(Boolean); if (l.length) { im.dataset.fallbacks = l.slice(1).join("|"); im.src = l[0] } else im.classList.add("is-broken") }, true);
+            $$("img[data-fallbacks]").forEach(im => { if (im.complete && im.naturalWidth === 0) { const l = (im.dataset.fallbacks || "").split("|").filter(Boolean); if (l.length) { im.dataset.fallbacks = l.slice(1).join("|"); im.src = l[0] } else im.classList.add("is-broken") } });
+            const links = new Map($$("#nav a[href^='#']").map(a => [a.getAttribute("href").slice(1), a]));
+            const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && links.has(en.target.id)) links.forEach((a, k) => a.setAttribute("aria-current", String(k === en.target.id))) }), { rootMargin: "-45% 0px -50% 0px" }); $$("main section[id]").forEach(s => spy.observe(s));
+            const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target) } }), { threshold: .08 }); $$(".rv").forEach(e => rv.observe(e));
+            renderMenu();
+        })();
+    </script>
+</body>
+
+</html>
